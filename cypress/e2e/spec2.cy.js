@@ -1,14 +1,14 @@
-describe.only('template spec', () => {
-  it('Fluxo End-to-End de Autenticação (Login e Logout)', () => {
-    cy.visit('/')
+describe("template spec", () => {
+  it("Criacao de um Comando Customizado de Login", () => {
+    cy.login(Cypress.env("username"), Cypress.env("password"));
+  });
+});
 
-    cy.get('[name="username"]')
-      .type(Cypress.env('username'))
-
-    cy.get('[name="password"]')
-      .type(Cypress.env('password'))
-
-    // cy.get('.oxd-button')
-    //   .click()
-  })
-})
+describe.only("template spec", () => {
+  it("Criacao de um Comando Customizado de Login", () => {
+    cy.visit("https://orangehrm.com");
+    cy.get(":nth-child(1) > a > .social-icon")
+      .should("have.attr", "href")
+      .and("include", "https://www.facebook.com/OrangeHRM");
+  });
+});

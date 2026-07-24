@@ -23,3 +23,13 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add("login", (usuario, senha) => {
+  cy.visit("/");
+
+  cy.get('[name="username"]').type(usuario);
+
+  cy.get('[name="password"]').type(senha);
+
+  cy.get(".oxd-button").click();
+});
